@@ -114,7 +114,7 @@ Contributions are welcome if you're familiar with the area you're changing. Keep
 - **Yu-Gi-Oh! MASTER DUEL.** Konami Digital Entertainment develops and publishes the game. The official copyright notice credits **©2020 Studio Dice/SHUEISHA, TV TOKYO, KONAMI** and **©2026 Konami Digital Entertainment**. The game and its assets belong to their respective rights holders. MDVR is an independent community project. [Official game credits](https://store.steampowered.com/app/1449850/YuGiOh_Master_Duel/?l=english)
 - **Universal Unity VR.** Raicuparta created UUVR. MDVR builds on nikescar1's standalone fork. [Universal Unity VR](https://github.com/Raicuparta/uuvr) · [UUVR standalone](https://github.com/nikescar1/uuvr-standalone)
 - **YgoMaster.** pixeltris and contributors develop the local game runner used by MDVR. [YgoMaster](https://github.com/pixeltris/YgoMaster)
-- **MDVR.** Project direction and hands-on Pico 4 testing by IndacoSub.
+- **MDVR.** Project direction and hands-on Pico 4 testing by Team DAIX.
 
 See the pinned dependency versions and their origins. [Build profile](docs/SOURCE.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
