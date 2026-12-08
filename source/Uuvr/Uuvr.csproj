@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <Nullable>enable</Nullable>
+        <Configurations>legacy-il2cpp;modern-il2cpp;legacy-mono;modern-mono</Configurations>
+        <Platforms>AnyCPU</Platforms>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <LangVersion>10</LangVersion>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+        <DebugType>none</DebugType>
+        <OutputPath>$(UuvrOutputRoot)\plugins</OutputPath>
+        <UuvrReferenceRoot Condition=" '$(UuvrReferenceRoot)' == '' ">$(MSBuildProjectDirectory)\..\lib</UuvrReferenceRoot>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="$(UuvrReferenceRoot)\$(UnityBackend)\$(UnityGeneration)\*.dll">
+            <Private>False</Private>
+        </Reference>
+        <Content Include="Assets\**" >
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+    <!--  Il2Cpp  -->
+    <PropertyGroup Condition=" '$(UnityBackend)' == 'il2cpp' ">
+        <TargetFramework>net6.0</TargetFramework>
+    </PropertyGroup>
+    <ItemGroup Condition=" '$(UnityBackend)' == 'il2cpp' ">
+        <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.692" />
+    </ItemGroup>
+
+    <!--  Mono  -->
+    <PropertyGroup Condition=" '$(Configuration)' == 'legacy-mono' ">
+        <TargetFramework>net35</TargetFramework>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)' == 'modern-mono' ">
+        <TargetFramework>net48</TargetFramework>
+    </PropertyGroup>
+    <ItemGroup Condition=" '$(UnityBackend)' == 'mono' ">
+        <PackageReference Include="BepInEx.Core" Version="5.4.16" />
+    </ItemGroup>
+
+    <!--  Modern  -->
+    <ItemGroup Condition=" '$(UnityGeneration)' == 'modern' ">
+        <ProjectReference Include="..\Uuvr.XR.OpenVR\Uuvr.XR.OpenVR.csproj" />
+        <ProjectReference Include="..\Uuvr.XR.OpenXR\Uuvr.XR.OpenXR.csproj" />
+    </ItemGroup>
+</Project>
